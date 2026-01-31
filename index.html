@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Ivana Only</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overflow: hidden; background-color: #000; color: white; }
+
+        /* Video Background */
+        #bg-video {
+            position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%;
+            filter: brightness(35%); z-index: -1; object-fit: cover;
+        }
+
+        /* Common Page Styling */
+        .page {
+            display: none; height: 100vh; width: 100vw;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px; position: absolute; top: 0; left: 0;
+        }
+
+        .active { display: flex; animation: fadeIn 0.8s; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+            border-radius: 25px; padding: 30px; border: 1px solid rgba(255,255,255,0.2);
+            width: 90%; max-width: 400px;
+        }
+
+        /* Gmail Icon */
+        .gmail-box { background: white; color: #333; padding: 40px; border-radius: 30px; cursor: pointer; }
+
+        /* Stickers & Buttons */
+        .sticker { width: 150px; margin-bottom: 20px; }
+        .next-btn { 
+            background: #ff4d6d; color: white; border: none; padding: 12px 40px; 
+            border-radius: 50px; font-size: 1.1rem; margin-top: 20px; cursor: pointer;
+        }
+        
+        #no-btn { background: #6c757d; position: absolute; }
+
+        /* Floating Love Stickers */
+        .love-sticker { position: absolute; font-size: 24px; animation: float 3s infinite ease-in-out; pointer-events: none; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    </style>
+</head>
+<body>
+
+    <video id="bg-video" loop playsinline>
+        <source src="https://dl.dropboxusercontent.com/scl/fi/mf3jnqgd3n5ypfgdqta9m/aaaaaa.mp4?rlkey=w6vz0360qxy5jrev7ezuvkqac" type="video/mp4">
+    </video>
+
+    <div id="p1" class="page active">
+        <div class="gmail-box" onclick="nextPage(1)">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" width="80">
+            <h3>New Mail for Iva</h3>
+            <p>Tap to open</p>
+        </div>
+    </div>
+
+    <div id="p2" class="page">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ0bm8xbnd6YmRreGZ0bm8xbnd6YmRreGZ0bm8xbnd6YmRreGZ0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCH/L4lvB7fW89i7u/giphy.gif" class="sticker" alt="Catching you">
+        <h2>Gotcha, Ivana!</h2>
+        <p>You can't escape my love that easily.</p>
+        <button class="next-btn" onclick="nextPage(2)">Next ❤️</button>
+    </div>
+
+    <div id="p3" class="page">
+        <div class="glass-card">
+            <span class="love-sticker" style="top:10%; left:10%;">💖</span>
+            <span class="love-sticker" style="bottom:10%; right:10%;">🌹</span>
+            <h1>My Iva...</h1>
+            <p>Every single day, I thank the universe for bringing you into my life. The miles between us mean nothing compared to the space you occupy in my heart. You are my light, my peace, and my forever.</p>
+            <button class="next-btn" onclick="nextPage(3)">Next ✨</button>
+        </div>
+    </div>
+
+    <div id="p4" class="page">
+        <h1>Wait, Ivana...</h1>
+        <p>I have a secret I've been wanting to tell you.</p>
+        <button class="next-btn" onclick="nextPage(4)">See what's the secret? 🤫</button>
+    </div>
+
+    <div id="p5" class="page">
+        <div class="glass-card">
+            <h2>The Secret is...</h2>
+            <p>I am completely, head-over-heels in love with you, Ivana. More than yesterday, but not as much as tomorrow.</p>
+            <hr style="opacity: 0.2;">
+            <h3>Will you be my Valentine?</h3>
+            <div style="height: 120px; position: relative;">
+                <button id="yes-btn" class="next-btn" onclick="nextPage(5)">YES!</button>
+                <button id="no-btn" class="next-btn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="p6" class="page">
+        <h1>I KNEW IT! ❤️</h1>
+        <p>Ivana, I love you more than anything in this world. I love you more than all the stars in the sky and all the water in the ocean. You are my world, Iva.</p>
+        <button class="next-btn" onclick="nextPage(6)" style="background: #9d0208;">BIG SECRET 🤫</button>
+    </div>
+
+    <div id="p7" class="page">
+        <div class="glass-card">
+            <h1>The Biggest Secret?</h1>
+            <p style="font-size: 1.5rem;">Ivana...</p>
+            <h2 style="color: #ff4d6d;">"You are in my touch list so bad."</h2>
+            <p>I can't wait to finally have you in my arms. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById('bg-video');
+
+        function nextPage(current) {
+            if(current === 1) song.play();
+            document.getElementById('p' + current).classList.remove('active');
+            document.getElementById('p' + (current + 1)).classList.add('active');
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+    </script>
+</body>
+</html>
